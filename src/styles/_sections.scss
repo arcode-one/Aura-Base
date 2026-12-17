@@ -1,0 +1,167 @@
+/* Календарь, гости и сводка */
+.calendar,
+.report,
+.contacts {
+  padding: 26px 30px;
+}
+.controls {
+  gap: 8px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 144px repeat(var(--days), minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 24px;
+  align-items: center;
+}
+.weekday {
+  text-align: center;
+  display: grid;
+  gap: 4px;
+  padding-bottom: 10px;
+  text-transform: capitalize;
+}
+.weekday b {
+  text-transform: none;
+}
+.now,
+.now small,
+.hint a {
+  color: var(--amber);
+}
+.cabinLabel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cabinLabel img {
+  width: 55px;
+  height: 50px;
+}
+.cell {
+  flex-direction: column;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+  height: 76px;
+  color: var(--state);
+  background: rgba(255, 255, 255, 0.025);
+}
+.cell:not(.free) {
+  background: color-mix(in srgb, var(--state) 11%, var(--graphite));
+  border-color: color-mix(in srgb, var(--state) 30%, transparent);
+}
+.cell span {
+  color: var(--white);
+  text-overflow: ellipsis;
+  max-width: 90%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.cell small {
+  color: var(--state);
+}
+.cell:hover {
+  border-color: var(--state);
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  margin-top: 24px;
+}
+.search {
+  width: 330px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search svg {
+  position: absolute;
+  left: 18px;
+  color: var(--muted);
+}
+.search input {
+  padding-left: 48px;
+  border-radius: 999px;
+}
+.contacts {
+  padding-block: 10px;
+}
+.guest {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 0.65fr 1fr auto;
+  align-items: center;
+  min-height: 70px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+.columns {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 52px;
+  padding-right: 17px;
+}
+.lastDate {
+  display: flex;
+  gap: 12px;
+}
+.lastDate span:last-child {
+  white-space: nowrap;
+  color: var(--muted);
+}
+.empty {
+  padding: 24px 0;
+  grid-column: 1/-1;
+}
+.report .summary {
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  border-block: 1px solid var(--line);
+  margin: 26px 0;
+}
+.report .metric {
+  padding-inline: 24px;
+}
+.report .metric:first-child {
+  padding-left: 0;
+}
+.chart {
+  position: relative;
+  height: 250px;
+  display: flex;
+  gap: 4px;
+  align-items: end;
+  margin: 22px 0;
+  border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(transparent 0 49px, rgba(246, 241, 232, 0.09) 49px 50px);
+}
+.chart button {
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+  justify-content: end;
+  flex: 1;
+  min-width: 0;
+  gap: 9px;
+}
+.bars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.chart small {
+  height: 24px;
+}
+.hint {
+  font-size: 14px;
+}
+.switch {
+  padding: 4px;
+  gap: 0;
+}

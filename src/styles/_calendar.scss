@@ -1,0 +1,229 @@
+// Палитра и размеры календаря из формы бронирования Aura.
+.dateDropdown,
+.calendarPopup {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(233, 161, 79, 0.12), transparent 30%), rgba(5, 6, 6, 0.985);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.48),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+.dateNav {
+  position: relative;
+}
+.datePicker {
+  display: flex;
+  height: 100%;
+}
+.dateBox:has(.pick[aria-expanded='true']) {
+  border-color: rgba(233, 161, 79, 0.45);
+}
+.dateDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10;
+  width: min(340px, 100%);
+  scroll-margin-bottom: 8px;
+  padding: 18px;
+  backdrop-filter: blur(24px);
+  transform-origin: top right;
+  transition:
+    opacity 0.16s var(--ease),
+    transform 0.2s var(--ease);
+  @starting-style {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+.bookingDates {
+  position: relative;
+}
+.dateField {
+  justify-content: space-between;
+  gap: 4px;
+  svg {
+    color: var(--muted);
+  }
+  &:disabled {
+    color: var(--muted);
+  }
+  &:enabled:hover {
+    border-color: rgba(233, 161, 79, 0.42);
+  }
+}
+.calendarPopup {
+  position: absolute;
+  width: calc(100% + 12px);
+  z-index: 2;
+  top: calc(100% + 8px);
+  left: -6px;
+  padding: 23px 26px;
+  backdrop-filter: blur(30px);
+  scroll-margin: 10px;
+}
+.monthHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  strong {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  strong::first-letter {
+    text-transform: uppercase;
+  }
+}
+.monthNav {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  button {
+    width: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    &:disabled {
+      opacity: 0.34;
+    }
+    &:enabled:hover {
+      background: rgba(233, 161, 79, 0.12);
+      border-color: rgba(233, 161, 79, 0.34);
+      transform: translateY(-1px);
+    }
+  }
+}
+.monthWeek,
+.monthDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+.monthWeek {
+  margin-bottom: 10px;
+  color: rgba(246, 241, 232, 0.55);
+  text-align: center;
+  font-size: 12px;
+}
+.monthDays button {
+  height: 38px;
+  font-size: 14px;
+  border-radius: 12px;
+  color: rgba(246, 241, 232, 0.92);
+  &.outside {
+    color: rgba(246, 241, 232, 0.33);
+  }
+  &[aria-current='date'] {
+    box-shadow: inset 0 0 0 1px rgba(233, 161, 79, 0.44);
+  }
+  &:disabled {
+    color: rgba(246, 241, 232, 0.24);
+  }
+  &.busy {
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(246, 241, 232, 0.34);
+    text-decoration: line-through;
+    cursor: not-allowed;
+  }
+  &.range {
+    background: rgba(233, 161, 79, 0.18);
+    color: var(--white);
+    border-radius: 10px;
+  }
+  &:enabled:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+  &.selected,
+  &.selected:enabled:hover {
+    background: rgba(233, 161, 79, 0.92);
+    color: #111;
+  }
+}
+@media (min-width: 481px) and (min-height: 541px) {
+  .calendarPopup .monthDays button {
+    height: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .dateDropdown {
+    width: 100%;
+    padding: 14px;
+  }
+  .calendarPopup {
+    padding: 10px 14px;
+  }
+  .monthDays button {
+    height: 34px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 365px) {
+  .calendarPopup {
+    padding: 17px 10px;
+  }
+  .monthWeek,
+  .monthDays {
+    gap: 3px;
+  }
+  .dateDropdown .monthDays button {
+    height: 32px;
+  }
+}
+@media (max-height: 540px) {
+  .dateDropdown,
+  .calendarPopup {
+    padding: 10px;
+  }
+  .monthHead {
+    margin-bottom: 5px;
+  }
+  .monthWeek {
+    margin-bottom: 4px;
+  }
+  .monthDays,
+  .monthWeek {
+    gap: 3px;
+  }
+  .monthDays button {
+    height: clamp(26px, calc((100dvh - 220px) / 6), 36px);
+    border-radius: 9px;
+  }
+}
+@media (max-height: 465px) {
+  .dateDropdown {
+    padding: 8px 12px;
+    .monthHead {
+      margin-bottom: 3px;
+    }
+    .monthNav button {
+      width: 30px;
+    }
+    .monthWeek {
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+    .monthWeek,
+    .monthDays {
+      gap: 2px;
+    }
+    .monthDays button {
+      height: 24px;
+      font-size: 13px;
+    }
+  }
+}
+@media (forced-colors: active) {
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid Highlight;
+  }
+  .monthDays .selected {
+    border: 1px solid Highlight;
+  }
+}

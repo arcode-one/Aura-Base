@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: dark;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  scrollbar-width: thin;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 18% 0, rgba(233, 161, 79, 0.09), transparent 38%),
+    radial-gradient(ellipse at 83% 0, rgba(255, 255, 255, 0.04), transparent 35%), var(--dark);
+  color: var(--white);
+  font: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition:
+    background 0.3s var(--ease),
+    color 0.3s,
+    border-color 0.3s,
+    transform 0.4s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible {
+  outline: 1px solid rgba(233, 161, 79, 0.58);
+  outline-offset: 2px;
+}
+svg {
+  display: block;
+  flex: none;
+}
+img {
+  display: block;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font: var(--display);
+  letter-spacing: -0.06em;
+}
+h2 {
+  font: var(--title);
+  letter-spacing: -0.045em;
+}
+h3 {
+  font-size: 19px;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+}
+p,
+small,
+.muted {
+  color: var(--muted);
+}
+small {
+  font-size: 13px;
+  line-height: 1.45;
+}
+b {
+  font-weight: 600;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wrap {
+  width: min(calc(100% - 88px), var(--container));
+  margin-inline: auto;
+}
+header,
+.heading,
+.between,
+.dateNav,
+.dateBox,
+.switch,
+.controls,
+.actions,
+.detail,
+#cost,
+footer,
+.choice,
+.amount {
+  display: flex;
+  align-items: center;
+}
+header,
+.heading,
+.between,
+.detail,
+#cost,
+.choice,
+footer {
+  justify-content: space-between;
+}
+.switch,
+.dateBox {
+  background: rgba(10, 11, 11, 0.32);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.switch {
+  padding: 7px;
+  gap: 8px;
+  backdrop-filter: blur(22px);
+}
+.switch button {
+  min-height: 40px;
+  padding: 0 16px;
+  color: rgba(246, 241, 232, 0.74);
+  border-radius: 999px;
+}
+.chosen {
+  background: rgba(255, 255, 255, 0.115);
+  color: var(--white);
+}
+.btn,
+.circle {
+  min-height: 50px;
+  padding: 0 22px;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  position: relative;
+  overflow: hidden;
+}
+.btn:before {
+  content: '';
+  position: absolute;
+  inset: -80% -20%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: translateX(-90%) rotate(12deg);
+  transition: transform 0.75s var(--ease);
+  pointer-events: none;
+}
+.light {
+  background: var(--white);
+  color: #111;
+  border-color: transparent;
+  font-weight: 600;
+}
+.full {
+  width: 100%;
+}
+.circle,
+.menuToggle,
+.monthNav button {
+  flex: none;
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+}
+.circle {
+  width: 40px;
+}
+.heading {
+  margin: 36px 0 28px;
+  gap: 20px;
+}
+.dateNav {
+  gap: 12px;
+}
+.dateBox {
+  height: 48px;
+}
+.pick {
+  height: 100%;
+  min-width: 176px;
+  font-size: 15px;
+  gap: 10px;
+}
+.pick svg {
+  color: var(--amber);
+}
+.arrow {
+  position: relative;
+  width: 46px;
+  height: 100%;
+}
+.arrow::before {
+  content: '';
+  position: absolute;
+  width: min(38px, calc(100% - 4px));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: background-color 0.3s var(--ease);
+}
+.arrow:focus-visible {
+  outline: none;
+}
+.arrow:focus-visible::before {
+  outline: 1px solid rgba(233, 161, 79, 0.58);
+  outline-offset: 1px;
+}
+.today {
+  min-height: 48px;
+  padding: 0 20px;
+}
+.today:disabled {
+  color: var(--muted);
+  background: none;
+}
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(386px, 31.25vw, 440px);
+  gap: 22px;
+}
+.panel {
+  background: var(--graphite);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+}

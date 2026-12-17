@@ -1,0 +1,79 @@
+:root {
+	/* container */
+	--container: 1320px;
+	--page-width: 1664px;
+	--hero-vh: clamp(720px, 100vh, 1000px);
+
+	/* colors */
+	--dark: #080909;
+	--graphite: #111313;
+	--white: #f6f1e8;
+	--muted: rgba(246, 241, 232, 0.68);
+	--line: rgba(246, 241, 232, 0.16);
+	--amber: #e9a14f;
+	--amber-soft: rgba(233, 161, 79, 0.28);
+	--scrollbar-track: rgba(246, 241, 232, 0.055);
+	--scrollbar-thumb: #d99547;
+	--scrollbar-thumb-hover: #f0b56c;
+	--main-color: #000;
+
+	/* radius */
+	--radius-xl: 34px;
+
+	/* transitions */
+	--ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+@supports (height: 100svh) {
+	:root {
+		--hero-vh: clamp(720px, 100svh, 1000px);
+	}
+}
+@font-face {
+	font-family: Manrope;
+	src:
+		local("Manrope Regular"),
+		local("Manrope-Regular"),
+		url("../assets/fonts/Manrope-Regular.woff2") format("woff2");
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Manrope;
+	src:
+		local("Manrope SemiBold"),
+		local("Manrope-SemiBold"),
+		url("../assets/fonts/Manrope-Semibold.woff2") format("woff2");
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: Manrope;
+	src:
+		local("Manrope Bold"),
+		local("Manrope-Bold"),
+		url("../assets/fonts/Manrope-Bold.woff2") format("woff2");
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+/* Панель управления. Расширения для статусов и плотных списков. */
+:root {
+  --free: #95cfac;
+  --occupied: var(--amber);
+  --clean: #a9bfe6;
+  --waiting: #dbb2eb;
+  --surface: #181a19;
+  --secondary: #acaea9;
+  --radius-panel: 26px;
+  --radius-thumb: 14px;
+  --radius-pill: 999px;
+  --display: 600 44px/1.1 Manrope,Arial,sans-serif;
+  --title: 600 24px/1.2 Manrope,Arial,sans-serif;
+  --body: 400 15px/1.5 Manrope,Arial,sans-serif;
+}

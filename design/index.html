@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aura Base | Дизайн-система</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="../offline/aura.css">
+  <style>
+    main{padding-block:52px}
+    section{margin-top:42px}
+    .swatches,.specimens,.samples{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px;align-items:center}
+    .swatches div{flex:1;min-width:118px}
+    .swatches i{display:block;width:100%;height:72px;margin-bottom:12px;border:1px solid var(--line);border-radius:16px}
+    .swatches small,.types small{display:block;margin-top:4px}
+    .types{padding-block:24px;border-block:1px solid var(--line);display:flex;gap:26px 56px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .samples{gap:26px}
+    .samples .tag{position:relative}
+    .samples .tag:after{display:none}
+    .samples img{height:144px;width:min(17%,195px);border-radius:var(--radius-xl)}
+    .body{font-size:15px}
+    @media(max-width:700px){.samples{gap:14px}.samples img{width:45%}}
+  </style>
+</head>
+<body>
+  <header class="appHeader" style="--header-top:18px;margin-top:18px"><a class="brand" style="color:inherit" aria-label="Aura Base" href="../index.html"><span class="brandMark"><img src="../assets/logo-aura.svg" alt=""></span><span class="brandName">Aura Base</span></a><small>Панель управляющего</small></header>
+  <main class="wrap">
+    <h1>Дизайн-система</h1>
+    <section><h2>Палитра</h2>
+      <div class="swatches">
+        <div><i style="background:var(--dark)"></i>Фон<small>#080909</small></div>
+        <div><i style="background:var(--graphite)"></i>Графит<small>#111313</small></div>
+        <div><i style="background:var(--white)"></i>Текст<small>#F6F1E8</small></div>
+        <div><i style="background:var(--amber)"></i>Янтарь<small>#E9A14F</small></div>
+        <div><i style="background:var(--muted)"></i>Подпись<small>#F6F1E8 · 68%</small></div>
+        <div><i style="background:var(--line)"></i>Линия<small>#F6F1E8 · 16%</small></div>
+        <div><i style="background:var(--free)"></i>Свободен<small>#95CFAC</small></div>
+        <div><i style="background:var(--clean)"></i>Уборка<small>#A9BFE6</small></div>
+        <div><i style="background:var(--waiting)"></i>Заезд<small>#DBB2EB</small></div>
+      </div>
+    </section>
+    <section><h2>Manrope</h2>
+      <div class="types">
+        <div><h1>Карта территории</h1><small>Заголовок · 44 / 600</small></div>
+        <div><h2>Домики</h2><small>Раздел · 24 / 600</small></div>
+        <div><strong style="font-size:18px">Aura Base</strong><small>Логотип · 18 / 700</small></div>
+        <div>Свободные даты<small>Текст · 15 / 400</small></div>
+        <div><small>До 4 гостей</small><small>Подпись · 13 / 400</small></div>
+      </div>
+    </section>
+    <section><h2>Действия и статусы</h2>
+      <div class="samples">
+        <button class="btn light add"><svg data-lucide="Plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg>Новая бронь</button>
+        <button class="btn">Изменить</button>
+        <span class="tag occupied"><i class="dot"></i>A-01</span>
+        <span class="badge occupied"><i class="dot"></i>Занят</span>
+        <span class="badge free"><i class="dot"></i>Свободен</span>
+        <span class="badge waiting"><i class="dot"></i>Заезд</span>
+        <span class="badge clean"><i class="dot"></i>Уборка</span>
+      </div>
+    </section>
+    <section><h2>Домики Aura</h2>
+      <div class="samples">
+        <img src="../assets/A-01.webp" alt="A-01"><img src="../assets/A-02.webp" alt="A-02"><img src="../assets/A-03.webp" alt="A-03"><img src="../assets/A-04.webp" alt="A-04"><img src="../assets/A-05.webp" alt="A-05">
+      </div>
+    </section>
+  </main>
+</body></html>
+
+

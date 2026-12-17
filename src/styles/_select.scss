@@ -1,0 +1,106 @@
+.selectAnchor {
+  position: relative;
+  min-width: 0;
+}
+.selectTrigger {
+  justify-content: space-between;
+  text-align: left;
+  span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  svg {
+    opacity: 0.78;
+    transition:
+      transform 0.38s var(--ease),
+      opacity 0.38s var(--ease);
+  }
+  &[aria-expanded='true'] svg {
+    opacity: 1;
+    transform: rotate(180deg);
+  }
+  &:hover {
+    border-color: rgba(233, 161, 79, 0.58);
+    background: rgba(8, 9, 9, 0.5);
+    box-shadow: 0 0 0 4px rgba(233, 161, 79, 0.08);
+  }
+}
+.selectList {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  z-index: 3;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 8px;
+  background: #0d0e0d;
+  border: 1px solid rgba(233, 161, 79, 0.34);
+  border-radius: 18px;
+  box-shadow:
+    0 22px 60px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transform-origin: top center;
+  &.above {
+    top: auto;
+    bottom: calc(100% + 8px);
+    transform-origin: bottom center;
+  }
+  [role='option'] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-height: 49px;
+    padding: 7px 12px;
+    color: rgba(246, 241, 232, 0.72);
+    font-size: 15px;
+    line-height: 1.4;
+    border-radius: 12px;
+    cursor: pointer;
+    transition:
+      background 0.25s var(--ease),
+      color 0.25s var(--ease);
+    &.highlighted {
+      color: var(--white);
+      background: rgba(233, 161, 79, 0.11);
+    }
+    &[aria-selected='true'] {
+      color: var(--white);
+      background: rgba(233, 161, 79, 0.17);
+    }
+    svg {
+      color: var(--amber);
+    }
+  }
+}
+.phone .selectList [role='option'] {
+  min-height: 36px;
+}
+.dropdown-enter-active,
+.dropdown-leave-active {
+  transition:
+    opacity 0.2s var(--ease),
+    transform 0.25s var(--ease);
+}
+.dropdown-enter-from,
+.dropdown-leave-to {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-7px) scale(0.985);
+  &.above {
+    transform: translateY(7px) scale(0.985);
+  }
+}
+@media (max-width: 480px) {
+  .selectList [role='option'] {
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+}
+@media (forced-colors: active) {
+  .selectList .highlighted {
+    outline: 1px solid Highlight;
+  }
+}

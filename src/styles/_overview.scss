@@ -1,0 +1,334 @@
+.map {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-xl);
+  background: var(--graphite);
+  align-self: stretch;
+  min-height: 490px;
+  aspect-ratio: 1.6;
+  width: 100%;
+}
+.map:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  pointer-events: none;
+  border-radius: inherit;
+}
+.terrain,
+.forest {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+}
+.terrain {
+  width: auto;
+  min-width: 100%;
+  aspect-ratio: 1.6;
+  left: 50%;
+  right: auto;
+  translate: -50% 0;
+  container-type: size;
+}
+.forest {
+  object-fit: cover;
+}
+.draggable .terrain {
+  cursor: grab;
+  touch-action: none;
+}
+.draggable .terrain:active {
+  cursor: grabbing;
+}
+@each $state in free, occupied, waiting, clean {
+  .#{$state} {
+    --state: var(--#{$state});
+  }
+}
+.pin {
+  position: absolute;
+  translate: -50% 0;
+  aspect-ratio: 1;
+  touch-action: manipulation;
+}
+.pin[data-room='4'] {
+  aspect-ratio: 8/7;
+}
+.pin .tag {
+  position: absolute;
+  translate: -50% -50%;
+  scale: var(--pin-scale, 1);
+  white-space: nowrap;
+  z-index: 1;
+}
+.lodge {
+  width: 100%;
+  height: auto;
+  mask-image: linear-gradient(black 80%, transparent 96%);
+  filter: drop-shadow(0 5px 6px #0008);
+  transition: filter 0.25s;
+}
+.pin:nth-last-child(-n + 2) .lodge {
+  mask-image: linear-gradient(black 79%, transparent 90%);
+}
+.pin:is(.highlight, :hover, :focus-visible) .lodge {
+  filter: brightness(1.16) drop-shadow(0 5px 7px #000a);
+}
+.pin:focus-visible {
+  outline: none;
+}
+.pin:focus-visible .tag {
+  outline: 1px solid rgba(246, 241, 232, 0.55);
+  outline-offset: 2px;
+}
+.tag {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  background: rgba(8, 9, 9, 0.87);
+  border: 1px solid rgba(246, 241, 232, 0.42);
+  box-shadow: 0 4px 16px #0006;
+  backdrop-filter: blur(16px);
+  border-radius: 60px;
+  padding: 8px 15px;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
+}
+.tag:after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  height: 15px;
+  width: 1px;
+  background: rgba(246, 241, 232, 0.65);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--state);
+}
+.tag .dot {
+  box-shadow: 0 0 10px var(--state);
+}
+.dim .lodge {
+  filter: brightness(0.5) saturate(0.5);
+}
+.dim .tag {
+  opacity: 0.42;
+}
+.pin:is(.highlight, :hover, :focus-visible) .tag {
+  transform: translateY(-3px);
+  border-color: var(--state);
+  background: var(--dark);
+  opacity: 1;
+}
+.zoom,
+.expand {
+  position: absolute;
+  bottom: 22px;
+}
+.zoom {
+  display: flex;
+  gap: 8px;
+  right: 22px;
+}
+.expand {
+  left: 22px;
+}
+.map .circle {
+  background: rgba(8, 9, 9, 0.72);
+  backdrop-filter: blur(18px);
+  width: 44px;
+  border-color: #fff4;
+}
+.map .circle:disabled {
+  color: #fff7;
+}
+.cabins {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 8px;
+  min-width: 0;
+}
+.cabins .between {
+  margin-bottom: 5px;
+}
+.filter {
+  background: none;
+}
+.active,
+.clear {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.clear {
+  align-self: flex-start;
+  min-height: 34px;
+}
+.roomList {
+  flex: auto;
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+}
+.room,
+.visit {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  gap: 14px;
+  min-width: 0;
+  position: relative;
+}
+.room {
+  min-height: 75px;
+  border-bottom: 1px solid var(--line);
+}
+.room:last-child,
+.guest:last-child,
+.choice:last-child {
+  border-bottom: 0;
+}
+.room > svg,
+.guest > svg,
+.visit > svg {
+  color: var(--muted);
+}
+.thumb {
+  width: 64px;
+  height: 56px;
+  border-radius: var(--radius-thumb);
+  flex: none;
+}
+.info {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.info b {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.info small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.badge {
+  color: var(--state);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge .dot {
+  width: 6px;
+  height: 6px;
+}
+.room.highlight .info b {
+  color: var(--state);
+}
+.room.highlight img {
+  outline: 1px solid var(--state);
+}
+.summary {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr;
+  padding: 26px 0;
+  margin-top: 22px;
+}
+.metric {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 clamp(24px, 3vw, 54px);
+  border-left: 1px solid var(--line);
+}
+.metric:first-child {
+  border: 0;
+}
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: var(--amber);
+  border: 1px solid var(--amber-soft);
+  background: rgba(233, 161, 79, 0.06);
+  flex: none;
+}
+.amount {
+  gap: 12px;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+.amount strong,
+#cost strong {
+  font-size: 28px;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 600;
+}
+.amount small {
+  align-self: end;
+  margin-bottom: 2px;
+}
+footer {
+  color: var(--secondary);
+  padding: 24px 0 32px;
+  font-size: 13px;
+}
+footer button {
+  min-height: 40px;
+}
+@media (hover: hover) {
+  .switch button:hover,
+  .circle:not(:disabled):hover,
+  .arrow:hover::before {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .switch button:hover,
+  .circle:not(:disabled):hover,
+  .arrow:hover {
+    color: var(--white);
+  }
+  .map .circle:not(:disabled):hover {
+    background: var(--dark);
+    border-color: var(--amber);
+  }
+  .btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    border-color: rgba(233, 161, 79, 0.55);
+    box-shadow: 0 14px 52px rgba(233, 161, 79, 0.12);
+  }
+  .btn:not(:disabled):hover:before {
+    transform: translateX(90%) rotate(12deg);
+  }
+  .pick:hover,
+  footer button:hover,
+  .choice:hover,
+  .visit:hover,
+  .guest:hover {
+    color: var(--amber);
+  }
+}
